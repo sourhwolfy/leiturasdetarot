@@ -3,27 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tarô e Serviços Místicos - Felix</title>
+<title>Serviços · Leituras de Tarô e Misticisimo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,500&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c0f0a;
-    --bg-alt:#151a10;
-    --parchment:#e9e1cd;
-    --parchment-dim:#a79c84;
-    --line: rgba(233,225,205,0.14);
-    --highlight:#dba24f;
+    --bg:#f5ecda;
+    --bg-alt:#fffbf1;
+    --parchment:#272149;
+    --parchment-dim:#6c6389;
+    --line: rgba(39,33,73,0.14);
+    --highlight:#b5651d;
 
-    --c1:#c25a3f;
-    --c1-bg: rgba(122,32,32,0.14);
-    --c2:#cb87b8;
-    --c2-bg: rgba(109,63,102,0.16);
-    --c3:#9cb857;
-    --c3-bg: rgba(73,94,43,0.16);
-    --c4:#dba24f;
-    --c4-bg: rgba(138,90,38,0.16);
+    --c1:#d43f74;
+    --c1-bg: rgba(212,63,116,0.09);
+    --c2:#31408f;
+    --c2-bg: rgba(49,64,143,0.08);
+    --c3:#c1652f;
+    --c3-bg: rgba(193,101,47,0.09);
+    --c4:#7a4a9e;
+    --c4-bg: rgba(122,74,158,0.08);
   }
 
   *{margin:0;padding:0;box-sizing:border-box;}
@@ -31,8 +31,9 @@
 
   body{
     background:
-      radial-gradient(ellipse at 20% -10%, rgba(140,90,40,0.10), transparent 40%),
-      radial-gradient(ellipse at 90% 10%, rgba(120,50,90,0.08), transparent 45%),
+      radial-gradient(ellipse at 15% -8%, rgba(212,63,116,0.10), transparent 42%),
+      radial-gradient(ellipse at 88% 6%, rgba(49,64,143,0.09), transparent 46%),
+      radial-gradient(ellipse at 50% 70%, rgba(181,101,29,0.06), transparent 50%),
       var(--bg);
     color:var(--parchment);
     font-family:'Crimson Text', serif;
@@ -46,10 +47,27 @@
 
   /* ===== MASTHEAD ===== */
   .masthead{
+    position:relative;
     padding:56px 20px 30px;
     text-align:center;
     border-bottom:1px solid var(--line);
+    overflow:hidden;
   }
+  .hero-burst{
+    position:absolute;
+    top:-90px;
+    left:50%;
+    transform:translateX(-50%);
+    width:520px;
+    height:520px;
+    max-width:none;
+    z-index:0;
+    pointer-events:none;
+  }
+  .masthead-inner{position:relative; z-index:1;}
+
+  .sparkle{position:absolute; z-index:0; pointer-events:none; opacity:0.75;}
+
   .sigils{
     display:flex;
     justify-content:center;
@@ -57,7 +75,7 @@
     margin-bottom:24px;
     flex-wrap:wrap;
   }
-  .sigils svg{width:32px;height:32px;opacity:0.85;}
+  .sigils svg{width:32px;height:32px;opacity:0.9;}
 
   h1{
     font-family:'Fraunces', serif;
@@ -127,10 +145,14 @@
 
   /* ===== SECTION DIVIDER ===== */
   .divider{
+    position:relative;
     display:flex;
     align-items:center;
     gap:16px;
     margin:52px 0 8px;
+  }
+  .divider .glyph{
+    width:14px;height:14px;flex-shrink:0;
   }
   .divider::before, .divider::after{
     content:"";
@@ -152,13 +174,14 @@
   .tarot-hero{
     margin-top:18px;
     padding:2px;
-    border-radius:14px;
-    background: linear-gradient(135deg, rgba(219,162,79,0.5), rgba(219,162,79,0.05));
+    border-radius:20px;
+    background: linear-gradient(135deg, rgba(181,101,29,0.55), rgba(212,63,116,0.35), rgba(49,64,143,0.15));
   }
   .tarot-hero-inner{
     background:var(--bg-alt);
-    border-radius:12px;
+    border-radius:18px;
     padding:30px 28px;
+    box-shadow:0 10px 30px rgba(39,33,73,0.06);
   }
   .tarot-eyebrow{
     display:inline-block;
@@ -224,7 +247,8 @@
     padding:20px 24px;
     background:var(--bg-alt);
     border:1px solid var(--line);
-    border-radius:8px;
+    border-radius:16px;
+    box-shadow:0 8px 24px rgba(39,33,73,0.05);
   }
   .themed-list .eyebrow{
     font-family:'IBM Plex Mono', monospace;
@@ -276,10 +300,12 @@
   .cat-slide{
     flex:0 0 100%;
     scroll-snap-align:start;
-    border-radius:10px;
+    border-radius:18px;
     padding:24px;
     border:1px solid var(--accent);
-    background: var(--accent-bg);
+    background:
+      radial-gradient(ellipse at 100% 0%, rgba(255,255,255,0.5), transparent 55%),
+      var(--accent-bg);
   }
   .cat1{--accent:var(--c1);--accent-bg:var(--c1-bg);}
   .cat2{--accent:var(--c2);--accent-bg:var(--c2-bg);}
@@ -317,9 +343,10 @@
     color:var(--parchment);
     display:flex;align-items:center;justify-content:center;
     cursor:pointer;
+    box-shadow:0 4px 12px rgba(39,33,73,0.06);
     transition:all 0.2s ease;
   }
-  .carousel-btn:hover{border-color:var(--parchment-dim);}
+  .carousel-btn:hover{border-color:var(--parchment-dim); transform:translateY(-1px);}
   .carousel-btn:active{transform:scale(0.94);}
   .carousel-dots{display:flex;gap:8px;}
   .dot{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background 0.2s;}
@@ -338,10 +365,16 @@
 
   /* ===== FOOTER ===== */
   footer{
+    position:relative;
     margin-top:48px;
     text-align:center;
     padding-top:28px;
     border-top:1px solid var(--line);
+  }
+  footer .glyph{
+    width:16px;height:16px;
+    margin:0 auto 10px;
+    display:block;
   }
   footer .handle{
     font-family:'Fraunces', serif;
@@ -367,17 +400,38 @@
 <body>
 
 <div class="masthead">
-  <div class="sigils">
-    <svg viewBox="0 0 40 40" fill="none" stroke="#dba24f" stroke-width="1.6"><circle cx="20" cy="20" r="12"/><path d="M20 8v6M20 26v6M8 20h6M26 20h6"/></svg>
-    <svg viewBox="0 0 40 40" fill="none" stroke="#dba24f" stroke-width="1.6"><path d="M12 14h16v14a3 3 0 01-3 3H15a3 3 0 01-3-3V14z"/><path d="M12 14l3-6h10l3 6"/></svg>
-    <svg viewBox="0 0 40 40" fill="none" stroke="#dba24f" stroke-width="1.4"><path d="M20 6c-8 6-8 12-8 16a8 8 0 0016 0c0-4 0-10-8-16z"/></svg>
-  </div>
-  <h1>serviços</h1>
-  <p class="subtitle">tarô, ritual e trabalho com o que não se vê</p>
 
-  <div class="tabs">
-    <button class="tab-btn active" onclick="showTab('servicos', this)">Serviços</button>
-    <button class="tab-btn" onclick="showTab('sobre', this)">Sobre mim</button>
+  <svg class="hero-burst" viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="burstFill" cx="50%" cy="46%" r="55%">
+        <stop offset="0%" stop-color="#f6c86a"/>
+        <stop offset="35%" stop-color="#e8a33d" stop-opacity="0.75"/>
+        <stop offset="62%" stop-color="#d6497a" stop-opacity="0.30"/>
+        <stop offset="100%" stop-color="#31408f" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <g opacity="0.9">
+      <path d="M260 30 L281 205 L440 120 L303 235 L490 260 L303 285 L440 400 L281 315 L260 490 L239 315 L80 400 L217 285 L30 260 L217 235 L80 120 L239 205 Z" fill="url(#burstFill)"/>
+      <path d="M260 90 L270 205 L340 150 L280 225 L410 260 L280 295 L340 370 L270 315 L260 430 L250 315 L180 370 L240 295 L110 260 L240 225 L180 150 L250 205 Z" fill="#fbe3ad" opacity="0.55"/>
+    </g>
+  </svg>
+  <svg class="sparkle" style="top:36px; left:8%; width:18px; height:18px;" viewBox="0 0 24 24"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" fill="#d43f74"/></svg>
+  <svg class="sparkle" style="top:70px; right:10%; width:14px; height:14px;" viewBox="0 0 24 24"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" fill="#31408f"/></svg>
+  <svg class="sparkle" style="top:150px; right:20%; width:10px; height:10px;" viewBox="0 0 24 24"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" fill="#b5651d"/></svg>
+
+  <div class="masthead-inner">
+    <div class="sigils">
+      <svg viewBox="0 0 40 40" fill="none" stroke="#b5651d" stroke-width="1.6"><circle cx="20" cy="20" r="12"/><path d="M20 8v6M20 26v6M8 20h6M26 20h6"/></svg>
+      <svg viewBox="0 0 40 40" fill="none" stroke="#b5651d" stroke-width="1.6"><path d="M12 14h16v14a3 3 0 01-3 3H15a3 3 0 01-3-3V14z"/><path d="M12 14l3-6h10l3 6"/></svg>
+      <svg viewBox="0 0 40 40" fill="none" stroke="#b5651d" stroke-width="1.4"><path d="M20 6c-8 6-8 12-8 16a8 8 0 0016 0c0-4 0-10-8-16z"/></svg>
+    </div>
+    <h1>serviços</h1>
+    <p class="subtitle">tarô, ritual e trabalho com o que não se vê</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('servicos', this)">Serviços</button>
+      <button class="tab-btn" onclick="showTab('sobre', this)">Sobre mim</button>
+    </div>
   </div>
 </div>
 
@@ -473,7 +527,10 @@
       </div>
     </div>
 
-    <div class="divider"><span>Rituais e trabalhos</span></div>
+    <div class="divider">
+      <svg class="glyph" viewBox="0 0 24 24"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" fill="#b5651d"/></svg>
+      <span>Rituais e trabalhos</span>
+    </div>
 
     <div class="carousel-wrap">
       <div class="carousel-track" id="track">
@@ -622,6 +679,7 @@
   </div>
 
   <footer>
+    <svg class="glyph" viewBox="0 0 24 24"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" fill="#d43f74"/></svg>
     <div class="handle">@felixdsilvap</div>
     <div class="handle" style="font-size:0.95rem; opacity:0.7; margin-top:4px;">arte: @sourhwolfy</div>
   </footer>
